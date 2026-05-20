@@ -24,7 +24,7 @@
 
 body {
   font-family: var(--font-main);
-  background: #f3f3f7;      /* abu muda biar kontras */
+  background: #f7f7f7;
   color: var(--text-main);
   display: flex;
   justify-content: center;
@@ -34,21 +34,32 @@ body {
 .app {
   width: 390px;
   background: #ffffff;
-  border-radius: 32px;      /* sudut besar, kesan kartu */
+  border-radius: 32px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-  padding: 28px 22px 90px;  /* padding dalam lebih besar */
-  min-height: calc(100vh - 80px); /* karena padding body 40+40 */
+  padding: 32px 24px;
+  min-height: calc(100vh - 80px);
+
+  /* penting: jadikan container flex */
+  display: flex;
 }
 
+/* bagian isi satu halaman */
 .screen {
-  border: none;             /* karena sudah ada border di .app */
-  box-shadow: none;
-  padding: 0;               /* biar ikut padding .app saja */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
-/* Jarak antara konten terakhir dan bottom nav */
+/* bottom nav selalu terdorong ke paling bawah */
 .bottom-nav-preview {
-  margin-top: 32px;         /* tadinya 12/16 */
+  margin-top: auto;          /* KUNCI: dorong nav ke bawah */
+  margin-bottom: 0;          /* tidak perlu margin tambahan lagi */
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #f1dce9;
+  display: flex;
+  justify-content: space-between;
 }
 
 /* Jarak antar bagian di dashboard */
